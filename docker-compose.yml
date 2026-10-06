@@ -6,9 +6,4 @@ services:
       - "8000:8000"
     environment:
       MOBSF_API_KEY: msa-demo-key-2024
-    volumes:
-      - mobsf-data:/home/mobsf/.MobSF
     restart: unless-stopped
-
-volumes:
-  mobsf-data:

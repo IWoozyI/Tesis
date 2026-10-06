@@ -13,9 +13,15 @@ const CONFIG_PATH = path.join(app.getPath("userData"), "msa-config.json");
 
 function loadConfig() {
   try {
-    return JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
+    const config = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
+    return {
+      mobsfUrl: "http://127.0.0.1:8000",
+      mobsfApiKey: "msa-demo-key-2024",
+      ...config,
+      mobsfApiKey: config.mobsfApiKey || "msa-demo-key-2024"
+    };
   } catch {
-    return { mobsfUrl: "http://127.0.0.1:8000", mobsfApiKey: "" };
+    return { mobsfUrl: "http://127.0.0.1:8000", mobsfApiKey: "msa-demo-key-2024" };
   }
 }
 
