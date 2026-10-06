@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Mobile Security Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <b>MS</b>
+      <span>Mobile Security<br><small>Analyzer</small></span>
+    </div>
+    <nav>
+      <button data-p="analysis" class="on">◈ Análisis</button>
+      <button data-p="results">▣ Resultados</button>
+      <button data-p="tools-page">⚙ Herramientas</button>
+      <button data-p="reports">▤ Reporte</button>
+    </nav>
+    <div class="owasp">OWASP MOBILE TOP 10<br><b>2024</b></div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="title">Análisis de seguridad</h1>
+        <p>Evaluación automatizada de proyectos móviles.</p>
+      </div>
+      <span class="status" id="status">● Motor local</span>
+    </header>
+
+    <!-- Página: Análisis -->
+    <section id="analysis" class="page active">
+      <div class="card">
+        <label>01 · PROYECTO</label>
+        <div class="folder">
+          <div class="ico">⌂</div>
+          <div>
+            <b id="name">Ningún proyecto</b>
+            <small id="path">Selecciona la carpeta raíz de tu proyecto móvil (React Native, Android, iOS).</small>
+          </div>
+          <button id="choose">Seleccionar carpeta</button>
+        </div>
+      </div>
+
+      <div class="head">
+        <div><label>02 · ALCANCE</label><h2>Riesgos OWASP</h2></div>
+        <button id="all">Seleccionar todo</button>
+      </div>
+      <div id="risks" class="grid"></div>
+
+      <div class="head">
+        <div><label>03 · MOTOR</label><h2>Herramientas activas</h2></div>
+        <button id="verify">Verificar instalación</button>
+      </div>
+      <div id="tool-cards" class="tools"></div>
+
+      <div class="bottom">
+        <b id="sum">0 riesgos seleccionados</b>
+        <button id="start" class="primary">Iniciar análisis →</button>
+      </div>
+    </section>
+
+    <!-- Página: Resultados -->
+    <section id="results" class="page">
+      <div class="head">
+        <div><label>04 · RESULTADOS</label><h2>Hallazgos</h2></div>
+        <button id="export">Exportar HTML</button>
+      </div>
+      <div id="exec-log" class="exec-log"></div>
+      <div id="stats" class="stats"></div>
+      <div id="findings"></div>
+    </section>
+
+    <!-- Página: Herramientas -->
+    <section id="tools-page" class="page">
+      <label>HERRAMIENTAS</label>
+      <h2>Stack integrado</h2>
+      <div class="list">
+        <p><b>MobSF</b> — Análisis estático/dinámico de APK, IPA y AAB. Requiere servidor Docker.</p>
+        <p><b>Semgrep</b> — SAST de código fuente con reglas móviles y OWASP.</p>
+        <p><b>Gitleaks</b> — Detección de secretos y credenciales en el repositorio.</p>
+        <p><b>Trivy</b> — SCA de dependencias, misconfiguraciones y secretos.</p>
+      </div>
+
+      <div class="card config-card">
+        <label>CONFIGURACIÓN MOBSF</label>
+        <p class="hint">Inicia MobSF con <code>docker compose up -d</code> y usa la API key del docker-compose.</p>
+        <div class="config-grid">
+          <div>
+            <label class="field-label">URL del servidor</label>
+            <input id="mobsf-url" type="text" placeholder="http://127.0.0.1:8000">
+          </div>
+          <div>
+            <label class="field-label">API Key</label>
+            <input id="mobsf-key" type="password" placeholder="msa-demo-key-2024">
+          </div>
+        </div>
+        <button id="save-config" class="primary">Guardar configuración</button>
+        <span id="config-msg" class="config-msg"></span>
+      </div>
+
+      <div class="card install-card">
+        <label>INSTALACIÓN AUTOMÁTICA</label>
+        <p class="hint">Descarga e instala Semgrep, Gitleaks y Trivy automáticamente. Se guardan en una carpeta local y se agregan al PATH del usuario.</p>
+        <p class="hint tools-dir">Carpeta: <code id="tools-dir">—</code></p>
+        <div class="install-actions">
+          <button id="install-all" class="primary">Instalar todas las herramientas</button>
+        </div>
+        <div id="install-grid" class="install-grid"></div>
+        <div id="install-progress" class="install-progress" style="display:none">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <small id="progress-text">Preparando...</small>
+        </div>
+        <div id="install-log" class="install-log"></div>
+      </div>
+
+      <div id="tool-status" class="tool-status"></div>
+    </section>
+
+    <!-- Página: Reporte -->
+    <section id="reports" class="page">
+      <label>REPORTE</label>
+      <h2>Informe consolidado</h2>
+      <div id="report-preview" class="empty">Ejecuta un análisis para generar el reporte HTML.</div>
+      <button id="export-report" class="primary" style="display:none;margin-top:16px">Descargar reporte HTML</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+rules:
+  - id: react-native-asyncstorage-plaintext
+    languages: [javascript, typescript]
+    message: AsyncStorage almacena datos sin cifrado — riesgo M9
+    severity: WARNING
+    patterns:
+      - pattern: AsyncStorage.setItem($KEY, $VAL)
+
+  - id: react-native-http-cleartext
+    languages: [javascript, typescript]
+    message: Petición HTTP sin cifrado — riesgo M5
+    severity: ERROR
+    pattern-either:
+      - pattern: fetch("http://...")
+      - pattern: axios.get("http://...")
+      - pattern: axios.post("http://...", ...)
+
+  - id: react-native-hardcoded-api-key
+    languages: [javascript, typescript]
+    message: Posible API key hardcodeada — riesgo M1
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: const $KEY = "..."
+          - pattern: apiKey = "..."
+          - pattern: API_KEY = "..."
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(api[_-]?key|secret|token|password).*
+
+  - id: android-debuggable-true
+    languages: [xml]
+    message: android:debuggable habilitado — riesgo M8
+    severity: ERROR
+    pattern: android:debuggable="true"
+
+  - id: android-allow-backup-true
+    languages: [xml]
+    message: allowBackup habilitado — riesgo M8/M9
+    severity: WARNING
+    pattern: android:allowBackup="true"
+
+  - id: android-cleartext-traffic
+    languages: [xml]
+    message: Tráfico cleartext permitido — riesgo M5
+    severity: ERROR
+    pattern: android:usesCleartextTraffic="true"
+
+  - id: weak-crypto-md5
+    languages: [javascript, typescript, java, kotlin]
+    message: Uso de MD5 — criptografía débil M10
+    severity: ERROR
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: MessageDigest.getInstance("MD5")
+
+  - id: weak-crypto-sha1
+    languages: [javascript, typescript, java, kotlin]
+    message: Uso de SHA1 — criptografía débil M10
+    severity: WARNING
+    pattern-either:
+      - pattern: crypto.createHash("sha1")
+      - pattern: MessageDigest.getInstance("SHA-1")
